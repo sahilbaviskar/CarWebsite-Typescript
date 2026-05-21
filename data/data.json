@@ -1,0 +1,328 @@
+ {
+    
+  "featuredCars": [
+  {
+    "image": "./assets/cars/car1.webp",
+    "badge": "Great Price",
+    "badgeColor": "green",
+    "title": "Ford Transit – 2021",
+    "specs": "2500 Miles · Diesel · Manual",
+    "price": "$22,000",
+    "priceNumber": 22000,
+    "status": "used",
+    "condition": "used",
+    "make": "Ford",
+    "model": "Transit",
+    "carType": "SUV"
+  },
+  {
+    "image": "./assets/cars/car2.webp",
+    "badge": "Low Mileage",
+    "badgeColor": "blue",
+    "title": "New GLC – 2023",
+    "specs": "50 Miles · Petrol · Automatic",
+    "price": "$95,000",
+    "priceNumber": 95000,
+    "status": "new",
+    "condition": "new",
+    "make": "Mercedes",
+    "model": "GLC",
+    "carType": "Sedan"
+  },
+  {
+    "image": "./assets/cars/car3.webp",
+    "badge": "",
+    "badgeColor": "",
+    "title": "Audi A6 3.5 – New",
+    "specs": "100 Miles · Petrol · Automatic",
+    "price": "$58,000",
+    "priceNumber": 58000,
+    "status": "new",
+    "condition": "new",
+    "make": "Audi",
+    "model": "A6 3.5",
+    "carType": "Hatchback"
+  },
+  {
+    "image": "./assets/cars/car3.webp",
+    "badge": "",
+    "badgeColor": "",
+    "title": "Audi A6 3.6 – New",
+    "specs": "100 Miles · Petrol · Automatic",
+    "price": "$58,000",
+    "priceNumber": 58000,
+    "status": "new",
+    "condition": "new",
+    "make": "Audi",
+    "model": "A6 3.6",
+    "carType": "Hatchback"
+  },
+  {
+    "image": "./assets/cars/car4.webp",
+    "badge": "",
+    "badgeColor": "",
+    "title": "Corolla Altis – 2023",
+    "specs": "15000 Miles · Petrol · CVT",
+    "price": "$45,000",
+    "priceNumber": 45000,
+    "status": "used",
+    "condition": "used",
+    "make": "Toyota",
+    "model": "Corolla Altis",
+    "carType": "Coupe"
+  },
+  {
+    "image": "./assets/cars/car5.webp",
+    "badge": "",
+    "badgeColor": "",
+    "title": "BMW X5 – 2022",
+    "specs": "9000 Miles · Diesel · Automatic",
+    "price": "$72,000",
+    "priceNumber": 72000,
+    "status": "new",
+    "condition": "new",
+    "make": "BMW",
+    "model": "X5",
+    "carType": "Hybrid"
+  },
+  {
+    "image": "./assets/cars/car6.webp",
+    "badge": "",
+    "badgeColor": "",
+    "title": "Mercedes E-Class – 2021",
+    "specs": "12000 Miles · Diesel · Automatic",
+    "price": "$68,000",
+    "priceNumber": 68000,
+    "status": "used",
+    "condition": "used",
+    "make": "Mercedes",
+    "model": "E-Class",
+    "carType": "Convertible"
+  },
+  {
+    "image": "./assets/cars/car9.webp",
+    "badge": "",
+    "badgeColor": "",
+    "title": "Mercedes E-Class – 2021",
+    "specs": "12000 Miles · Diesel · Automatic",
+    "price": "$68,000",
+    "priceNumber": 68000,
+    "status": "used",
+    "condition": "used",
+    "make": "Mercedes",
+    "model": "E-Class",
+    "carType": "Van"
+  },
+  {
+    "image": "./assets/cars/car12.webp",
+    "badge": "Affordable",
+    "badgeColor": "blue",
+    "title": "Tata Harrier – 2025",
+    "specs": "12000 Miles · Automatic",
+    "price": "$68,000",
+    "priceNumber": 68000,
+    "status": "new",
+    "condition": "new",
+    "make": "Tata",
+    "model": "Harrier",
+    "carType": "Electric"
+  },
+  {
+    "image": "./assets/cars/car13.webp",
+    "badge": "",
+    "badgeColor": "",
+    "title": "Tata Punch – 2024",
+    "specs": "13000 Miles · Automatic",
+    "price": "$48,000",
+    "priceNumber": 48000,
+    "status": "new",
+    "condition": "new",
+    "make": "Tata",
+    "model": "Punch",
+    "carType": "Electric"
+  },
+  {
+    "image": "./assets/cars/car14.webp",
+    "badge": "",
+    "badgeColor": "",
+    "title": "Tata Nexon – 2024",
+    "specs": "12000 Miles · Diesel · Automatic",
+    "price": "$68,000",
+    "priceNumber": 68000,
+    "status": "used",
+    "condition": "used",
+    "make": "Tata",
+    "model": "Nexon",
+    "carType": "Electric"
+  }
+],
+
+
+  "recentCars": [
+    {
+      "image": "./assets/cars/car5.webp",
+      "badge": "New",
+      "badgeColor": "green",
+      "title": "T-Cross – 2023",
+      "specs": "15 Miles · Petrol · CVT",
+      "price": "$15,000"
+    },
+    {
+      "image": "./assets/cars/car6.webp",
+      "badge": "",
+      "badgeColor": "",
+      "title": "T-Cross – 2023",
+      "specs": "15 Miles · Petrol · CVT",
+      "price": "$15,000"
+    },
+    {
+      "image": "./assets/cars/car7.webp",
+      "badge": "Great Price",
+      "badgeColor": "green",
+      "title": "T-Cross – 2023",
+      "specs": "15 Miles · Petrol · CVT",
+      "price": "$15,000"
+    },
+    {
+      "image": "./assets/cars/car8.webp",
+      "badge": "Low Mileage",
+      "badgeColor": "blue",
+      "title": "T-Cross – 2023",
+      "specs": "15 Miles · Petrol · CVT",
+      "price": "$15,000"
+    },
+    {
+      "image": "./assets/cars/car9.webp",
+      "badge": "",
+      "badgeColor": "",
+      "title": "Mercedes C-Class – 2023",
+      "specs": "90 Miles · Petrol · Automatic",
+      "price": "$54,000"
+    },
+    {
+      "image": "./assets/cars/car10.webp",
+      "badge": "",
+      "badgeColor": "",
+      "title": "Toyota Fortuner – 2022",
+      "specs": "8000 Miles · Diesel · Automatic",
+      "price": "$48,000"
+    },
+    {
+      "image": "./assets/cars/car11.webp",
+      "badge": "",
+      "badgeColor": "",
+      "title": "Hyundai Tucson – 2023",
+      "specs": "200 Miles · Petrol · Automatic",
+      "price": "$39,000"
+    }
+  ],
+
+  "browseTypes": [
+  { "image": "./assets/vans/Link.png", "alt": "SUV", "type": "SUV" },
+  { "image": "./assets/vans/Link (1).png", "alt": "Sedan", "type": "Sedan" },
+  { "image": "./assets/vans/Link (2).png", "alt": "Hatchback", "type": "Hatchback" },
+  { "image": "./assets/vans/Link (3).png", "alt": "Coupe", "type": "Coupe" },
+  { "image": "./assets/vans/Link (4).png", "alt": "Hybrid", "type": "Hybrid" },
+  { "image": "./assets/vans/Link (5).png", "alt": "Convertible", "type": "Convertible" },
+  { "image": "./assets/vans/Link (7).png", "alt": "Van", "type": "Van" },
+  { "image": "./assets/vans/Link (6).png", "alt": "Truck", "type": "Truck" },
+  { "image": "./assets/vans/Link (8).png", "alt": "Electric", "type": "Electric" }
+],
+
+  "brands": [
+    { "image": "./assets/brands/Container.png", "alt": "Audi", "name": "Audi" },
+    { "image": "./assets/brands/Container (1).png", "alt": "BMW", "name": "BMW" },
+    { "image": "./assets/brands/Container (2).png", "alt": "Ford","name": "Ford" },
+    { "image": "./assets/brands/Container (3).png", "alt": "Mercedes", "name": "Mercedes" },
+    { "image": "./assets/brands/Container (4).png", "alt": "Peugeot", "name": "Peugeot" },
+    { "image": "./assets/brands/Container (5).png", "alt": "Volkswagen", "name": "Volkswagon" },
+    { "image": "./assets/brands/Container (6).png", "alt": "Bentley", "name": "Bentley" },
+    { "image": "./assets/brands/Container (7).png", "alt": "Nissan", "name": "Nissan" },
+    { "image": "./assets/brands/Container (8).png", "alt": "Jeep", "name": "Jeep" },
+    { "image": "./assets/brands/Container (9).png", "alt": "Skoda", "name": "Skoda" }
+  ],
+
+  "testimonials": [
+    {
+      "title": "Great Work",
+      "message": "Amazing design, easy to customize and a design quality superlative account on its cloud platform for the optimized performance.",
+      "author": "Leslie Alexander",
+      "role": "Facebook",
+      "image": "./assets/profiles/pro1.jpg"
+    },
+    {
+      "title": "Awesome Design",
+      "message": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "author": "Floyd Miles",
+      "role": "Designer",
+      "image": "./assets/profiles/pro2.jpg"
+    },
+    {
+      "title": "Good Job",
+      "message": "But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born.",
+      "author": "Dianne Russell",
+      "role": "Marketing",
+      "image": "./assets/profiles/pro3.jpg"
+    },
+    {
+      "title": "Smooth Experience",
+      "message": "The interface is clean, fast, and super easy to use. Finding the right car took just a few minutes.",
+      "author": "Arjun Mehta",
+      "role": "Software Engineer",
+      "image": "./assets/profiles/pro1.jpg"
+    },
+    {
+      "title": "Best Marketplace",
+      "message": "Loved the listings quality and the filters. It feels premium and very reliable compared to other sites.",
+      "author": "Sneha Kulkarni",
+      "role": "Product Designer",
+      "image": "./assets/profiles/pro2.jpg"
+    },
+    {
+      "title": "Highly Recommended",
+      "message": "I found a great deal quickly. The car details were accurate and the overall experience was smooth.",
+      "author": "Rohit Sharma",
+      "role": "Business Analyst",
+      "image": "./assets/profiles/pro3.jpg"
+    }
+
+  ],
+
+  "searchData": {
+    "makes": [
+        {
+        "name": "Audi",
+        "models": ["Q7", "A6", "Q5", "A4"]
+        },
+        {
+        "name": "BMW",
+        "models": ["X5", "X3", "3 Series", "5 Series"]
+        },
+        {
+        "name": "Mercedes",
+        "models": ["GLC", "C-Class", "E-Class", "S-Class"]
+        },
+        {
+        "name": "Toyota",
+        "models": ["Fortuner", "Corolla", "Camry"]
+        },
+        {
+        "name": "Hyundai",
+        "models": ["Tucson", "Creta", "Verna"]
+        },
+        {
+        "name": "Ford",
+        "models": ["Transit", "Endeavour", "EcoSport"]
+        }
+    ],
+
+    "priceRange": {
+        "min": 0,
+        "max": 250000,
+        "step": 1000,
+        "default": 125000
+    }
+}
+    
+
+}

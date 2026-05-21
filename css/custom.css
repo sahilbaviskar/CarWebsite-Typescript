@@ -1,0 +1,25 @@
+/* Price Range Slider Thumb */
+#priceRange::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  cursor: pointer;
+  margin-top: 2.5px;
+}
+
+#priceRange::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.touch-target {
+  @apply inline-flex items-center px-3 py-2 rounded-md;
+}

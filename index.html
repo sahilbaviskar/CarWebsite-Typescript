@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travilia</title>
+    <link rel="preload" href="https://cdn.tailwindcss.com" as="script" />
+    <script src="https://cdn.tailwindcss.com" defer></script>
+    
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#2563eb" />
+    <style>
+      html {
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      /* Price Range Slider Thumb */
+      #priceRange::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        background: #ffffff;
+        border: 2px solid #000000;
+        border-radius: 50%;
+        cursor: pointer;
+        margin-top: 2.5px;
+      }
+
+      #priceRange::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        background: #ffffff;
+        border: 2px solid #000000;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      
+    </style>
+  </head>
+  <body>
+    <!-- Responsive layout: 1 column (mobile), 3 columns (desktop) -->
+
+    <section class="px-6 py-8">
+      <div class="max-w-[1440px] mx-auto">
+        <div class="relative rounded-[36px]" style="height: 620px;">
+          <img
+            src="./assets/images/carImg.webp"
+            alt="Audi car"
+            class="absolute inset-0 w-full h-full object-cover rounded-[36px]"
+            fetchpriority="high"
+            width="1440"
+            height="680"
+            decoding="async"
+          />
+
+          <!-- NAVBAR -->
+          <header
+            class="absolute top-0 left-0 right-0 z-30 px-8 md:px-14 py-10 flex justify-between items-center text-white gap-2"
+          >
+            <!-- Logo -->
+            <div class="text-xl font-bold tracking-wide">BOXCARS</div>
+
+            <!-- Desktop Menu -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
+              <a href="#" class="hover:text-blue-400 transition">Home</a>
+
+              <!-- Listings Dropdown -->
+              <div class="relative group">
+                <button class="flex items-center gap-1 hover:text-blue-400 transition">
+                  Listings
+                  <svg class="w-3 h-3 mt-[1px]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M19 9l-7 7-7-7" stroke-width="2" />
+                  </svg>
+                </button>
+
+                <div
+                  class="absolute left-0 mt-3 w-44 bg-white text-gray-800 rounded-xl
+                        shadow-xl opacity-0 invisible group-hover:opacity-100
+                        group-hover:visible transition-all"
+                >
+                  <a href="#" class="block px-4 py-2 hover:bg-gray-100 rounded-t-xl" data-featured-filter="all">All Cars</a>
+                  <a href="#" class="block px-4 py-2 hover:bg-gray-100" data-featured-filter="new">New Cars</a>
+                  <a href="#" class="block px-4 py-2 hover:bg-gray-100" data-featured-filter="used">Used Cars</a>
+                  <a href="#" class="block px-4 py-2 hover:bg-gray-100 rounded-b-xl">Compare</a>
+                </div>
+              </div>
+
+              <!-- Blog Dropdown -->
+              <div class="relative group">
+                <button class="flex items-center gap-1 hover:text-blue-400 transition">
+                  Blog
+                  <svg class="w-3 h-3 mt-[1px]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M19 9l-7 7-7-7" stroke-width="2" />
+                  </svg>
+                </button>
+
+                <div
+                  class="absolute left-0 mt-3 w-40 bg-white text-gray-800 rounded-xl
+                        shadow-xl opacity-0 invisible group-hover:opacity-100
+                        group-hover:visible transition-all"
+                >
+                  <a href="#blogs" class="block px-4 py-2 hover:bg-gray-100 rounded-t-xl">Latest</a>
+                  <a href="#blogs" class="block px-4 py-2 hover:bg-gray-100">Reviews</a>
+                  <a href="#blogs" class="block px-4 py-2 hover:bg-gray-100 rounded-b-xl">Guides</a>
+                </div>
+              </div>
+
+              <!-- Pages Dropdown -->
+              <div class="relative group">
+                <button class="flex items-center gap-1 hover:text-blue-400 transition">
+                  Pages
+                  <svg class="w-3 h-3 mt-[1px]" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M19 9l-7 7-7-7" stroke-width="2" />
+                  </svg>
+                </button>
+
+                <div
+                  class="absolute left-0 mt-3 w-44 bg-white text-gray-800 rounded-xl
+                        shadow-xl opacity-0 invisible group-hover:opacity-100
+                        group-hover:visible transition-all"
+                >
+                  <a href="#" class="block px-4 py-2 hover:bg-gray-100 rounded-t-xl">About Us</a>
+                  <a href="#" class="block px-4 py-2 hover:bg-gray-100">FAQ</a>
+                  <a href="#" class="block px-4 py-2 hover:bg-gray-100">Pricing</a>
+                  <a href="#contact" class="block px-4 py-2 hover:bg-gray-100 rounded-b-xl">Contact</a>
+                </div>
+              </div>
+
+              <a href="#" class="hover:text-blue-400 transition">About</a>
+              <a href="#contact" class="hover:text-blue-400 transition">Contact</a>
+
+              <a
+                href="#"
+                class="ml-3 px-5 py-2 rounded-xl border border-white/40 hover:bg-blue-600 transition"
+              >
+                Submit Listing
+              </a>
+            </nav>
+
+            <!-- Hamburger Button (Mobile) -->
+            <button
+              id="hamburgerBtn"
+              class="lg:hidden flex items-center justify-center w-11 h-11 rounded-xl hover:bg-white/10 transition"
+              aria-label="Open menu"
+              aria-expanded="false"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </header>
+
+          <!-- Mobile Menu Overlay -->
+          <div id="mobileMenu" class="fixed inset-0 z-40 bg-black/30 hidden" aria-hidden="true">
+            <!-- Menu Card -->
+            <div class="absolute top-20 right-8 w-[240px] bg-white rounded-2xl p-5 shadow-2xl">
+              <!-- Header -->
+              <div class="flex justify-between items-center mb-4">
+                <span class="text-sm font-semibold text-gray-800">Menu</span>
+                <button
+                  id="closeMenuBtn"
+                  class="w-8 h-8 flex items-center justify-center rounded-full hover:bg-gray-100 text-gray-600"
+                  aria-label="Close menu"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Gridicons by Automattic - https://github.com/Automattic/gridicons/blob/trunk/LICENSE.md --><path fill="currentColor" d="m17.705 7.705l-1.41-1.41L12 10.59L7.705 6.295l-1.41 1.41L10.59 12l-4.295 4.295l1.41 1.41L12 13.41l4.295 4.295l1.41-1.41L13.41 12z"/></svg>
+                </button>
+              </div>
+
+              <!-- Nav -->
+              <nav class="flex flex-col gap-2 text-sm font-medium text-gray-800">
+                <a href="#" class="py-2 px-2 rounded-lg hover:bg-gray-100">Home</a>
+
+                <!-- LISTINGS -->
+                <button
+                  type="button"
+                  class="flex justify-between items-center py-2 px-2 rounded-lg hover:bg-gray-100"
+                  onclick="toggleSubMenu('m-listings')"
+                >
+                  Listings
+                  <span class="text-lg"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="m12 15l-5-5h10z"/></svg></span>
+                </button>
+
+                <div id="m-listings" class="hidden ml-4 flex flex-col text-gray-600">
+                  <a href="#" class="py-1" data-featured-filter="all">All Cars</a>
+                  <a href="#" class="py-1" data-featured-filter="new">New Cars</a>
+                  <a href="#" class="py-1" data-featured-filter="used">Used Cars</a>
+                  <a href="#" class="py-1">Compare</a>
+                </div>
+
+                <!-- BLOG -->
+                <button
+                  type="button"
+                  class="flex justify-between items-center py-2 px-2 rounded-lg hover:bg-gray-100"
+                  onclick="toggleSubMenu('m-blog')"
+                >
+                  Blog
+                  <span class="text-lg"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="m12 15l-5-5h10z"/></svg></span>
+                </button>
+
+                <div id="m-blog" class="hidden ml-4 flex flex-col text-gray-600">
+                  <a href="#blogs" class="py-1">Latest</a>
+                  <a href="#blogs" class="py-1">Reviews</a>
+                  <a href="#blogs" class="py-1">Guides</a>
+                </div>
+
+                <!-- PAGES -->
+                <button
+                  type="button"
+                  class="flex justify-between items-center py-2 px-2 rounded-lg hover:bg-gray-100"
+                  onclick="toggleSubMenu('m-pages')"
+                >
+                  Pages
+                  <span class="text-lg"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"><!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE --><path fill="currentColor" d="m12 15l-5-5h10z"/></svg></span>
+                </button>
+
+                <div id="m-pages" class="hidden ml-4 flex flex-col text-gray-600">
+                  <a href="#" class="py-1">About</a>
+                  <a href="#" class="py-1">FAQ</a>
+                  <a href="#" class="py-1">Pricing</a>
+                  <a href="#contact" class="py-1">Contact</a>
+                </div>
+
+                <a href="#" class="py-2 px-2 rounded-lg hover:bg-gray-100">About</a>
+                <a href="#contact" class="py-2 px-2 rounded-lg hover:bg-gray-100">Contact</a>
+
+                <a href="#" class="mt-3 text-center py-2 rounded-xl bg-blue-600 text-white">
+                  Submit Listing
+                </a>
+              </nav>
+            </div>
+          </div>
+
+          <!-- HERO TEXT -->
+          <div
+            class="absolute z-30 text-white top-20 left-1/2 -translate-x-1/2
+                  md:top-20 lg:top-[90px] lg:left-14 lg:translate-x-0"
+          >
+            <h1
+              class="text-2xl sm:text-3xl lg:text-[32px]
+                    font-semibold tracking-tight text-center lg:text-left"
+            >
+              Let's Find Your Perfect Car
+            </h1>
+          </div>
+
+          <!-- SEARCH CARD -->
+          <!-- <div
+            class="absolute z-30 bg-white rounded-[28px] shadow-2xl w-[84%] max-w-sm
+            left-1/2 -translate-x-1/2 top-40 sm:top-44
+            md:w-[340px] md:left-14 md:translate-x-0 md:top-[165px]
+            lg:w-[350px]
+            p-6 relative
+            max-h-[70vh]
+            sm:max-h-[65vh]
+            md:max-h-[520px]
+            overflow-y-auto"
+          > -->
+          <div class="absolute z-30 bg-white rounded-[28px] shadow-2xl w-[84%] max-w-sm
+            left-1/2 -translate-x-1/2 top-40 sm:top-42
+
+            lg:w-[350px] 
+            lg:left-14 lg:translate-x-0 lg:top-[165px]
+
+            p-6 relative
+            max-h-[70vh]
+            sm:max-h-[65vh]
+            md:max-h-[520px]
+            overflow-y-auto">
+            <!-- Tabs -->
+            <div class="flex rounded-full border overflow-hidden mb-5 text-sm">
+              <button id="tabNew" type="button" class="w-1/2 py-3 bg-black text-white font-semibold">
+                New
+              </button>
+              <button id="tabUsed" type="button" class="w-1/2 py-3 font-semibold text-gray-700">
+                Used
+              </button>
+            </div>
+
+            <!-- Select Make -->
+            <div class="mb-3 relative">
+              <label class="text-xs font-medium text-gray-700">Select Make</label>
+
+              <button
+                id="makeBtn"
+                type="button"
+                class="mt-1 w-full border rounded-xl px-4 py-3 bg-white text-left min-h-[48px]"
+              >
+                <span id="selectedMake" class="font-medium">Select Make</span>
+              </button>
+
+              <ul
+                id="makeDropdown"
+                class="hidden absolute z-50 mt-2 w-full bg-white border rounded-xl shadow-lg max-h-48 overflow-y-auto"
+              ></ul>
+            </div>
+
+            <!-- Select Model -->
+            <div class="mb-3 relative">
+              <label class="text-xs font-medium text-gray-700">Select Model</label>
+
+              <button
+                id="modelBtn"
+                type="button"
+                class="mt-1 w-full border rounded-xl px-4 py-3 bg-white text-left min-h-[48px]"
+              >
+                <span id="selectedModel" class="font-medium">Select Model</span>
+              </button>
+
+              <ul
+                id="modelDropdown"
+                class="hidden absolute z-50 mt-2 w-full bg-white border rounded-xl shadow-lg max-h-48 overflow-y-auto"
+              ></ul>
+            </div>
+
+            <!-- Price -->
+            <div class="mb-2">
+              <label for="priceRange" class="block font-semibold text-sm mb-1">
+                Select Price
+              </label>
+
+              <input
+                id="priceRange"
+                type="range"
+                min="0"
+                max="250000"
+                step="1000"
+                value="125000"
+                class="w-full appearance-none h-[10px] bg-black rounded-full cursor-pointer"
+                aria-describedby="priceValue"
+              />
+
+              <div class="flex justify-between mt-4 text-xs">
+                <span class="bg-blue-50 text-blue-600 px-3 py-1 rounded-lg">$0</span>
+
+                <span id="priceValue" class="bg-blue-50 text-blue-600 px-3 py-1 rounded-lg">
+                  $125,000
+                </span>
+              </div>
+            </div>
+
+            <!-- Button -->
+            <button
+              id="heroSearchBtn"
+              type="button"
+              class="w-full bg-blue-600 hover:bg-blue-700
+                    text-white py-4 rounded-2xl font-semibold
+                    flex items-center justify-center gap-2
+                    text-base"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                stroke="currentColor" class="size-6">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+              </svg>
+              Search
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <main id="main-content">
+      <section class="max-w-7xl mx-auto px-2 sm:px-6 md:px-16 xl:px-28 py-2 mb-4">
+        <!-- Browse by Type -->
+        <div class="mb-12 px-6">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-semibold">Browse by Type</h2>
+            <a
+              href="#"
+              aria-label="View all browse by car listings"
+              class="text-sm text-gray-600 hover:text-blue-600 flex items-center gap-1"
+            >
+              View All
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+              >
+                <!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE -->
+                <path
+                  fill="currentColor"
+                  d="m16 8.4l-8.9 8.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7L14.6 7H7q-.425 0-.712-.288T6 6t.288-.712T7 5h10q.425 0 .713.288T18 6v10q0 .425-.288.713T17 17t-.712-.288T16 16z"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <div
+            id="browse-type-cards"
+            class="
+              flex
+              overflow-x-auto
+              scroll-smooth
+              snap-x snap-mandatory
+              hidden__scrollbar
+              gap-2 sm:gap-4 md:gap-5 lg:gap-6
+              min-h-[130px]
+              md:grid
+              md:grid-cols-5
+              lg:grid-cols-9
+              md:overflow-visible
+              md:snap-none
+            "
+          ></div>
+
+        </div>
+
+        <!-- Explore Premium Brands -->
+        <div class="px-6">
+          <div class="flex justify-between items-center mb-10">
+            <h2 class="text-2xl font-semibold">Explore Our Premium Brands</h2>
+            <a
+              href="#"
+              class="text-sm text-gray-600 hover:text-blue-600 flex items-center gap-1"
+            >
+              Show All Brands ↗
+            </a>
+          </div>
+
+          <div
+            id="brand-cards"
+            class="flex gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory hidden__scrollbar min-h-[100px] md:grid md:grid-cols-5 lg:grid-cols-10 xl:grid-cols-10 md:gap-6 md:overflow-visible md:snap-none"
+          >
+            <!-- Brand Card -->
+          </div>
+        </div>
+      </section>
+
+
+      
+      <section class="py-12">
+        <div class="bg-gray-50 max-w-6xl mx-auto px-12 py-8 rounded-2xl">
+          <div class="max-w-7xl mx-auto px-6">
+            <!-- Header -->
+            <!-- Header -->
+            <div class="mb-6 space-y-3">
+              <!-- Top row: Title + View All (same line on mobile) -->
+              <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-semibold">Featured Listings</h2>
+
+                <a
+                  href="./featured.html"
+                  aria-label="View all featured car listings"
+                  class="text-sm text-gray-600 flex items-center gap-1 hover:text-blue-600"
+                >
+                  View All
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+                    <path
+                      fill="currentColor"
+                      d="m16 8.4l-8.9 8.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7L14.6 7H7q-.425 0-.712-.288T6 6t.288-.712T7 5h10q.425 0 .713.288T18 6v10q0 .425-.288.713T17 17t-.712-.288T16 16z"
+                    />
+                  </svg>
+                </a>
+              </div>
+
+              <!-- Filters row -->
+              <div class="flex gap-6 text-sm">
+                <span
+                  id="filter-all"
+                  class="text-blue-600 border-b-2 border-blue-600 pb-1 cursor-pointer"
+                >
+                  In Stock
+                </span>
+                <span id="filter-new" class="text-gray-500 cursor-pointer">
+                  New Cars
+                </span>
+                <span id="filter-used" class="text-gray-500 cursor-pointer">
+                  Used Cars
+                </span>
+              </div>
+            </div>
+
+
+            <!-- Cards (Injected by JS) -->
+            <div
+              id="featured-cards"
+              class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 min-h-[200px] select-none touch-pan-y overscroll-contain cursor-grab active:cursor-grabbing"
+            ></div>
+
+            <!-- Slider Buttons -->
+            <div class="flex gap-3 mt-8">
+              <button
+                id="featured-prev"
+                class="w-8 h-8 rounded-full border flex items-center justify-center hover:bg-gray-100"
+                aria-label="Previous"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                >
+                  <path fill="currentColor" d="m14 17l-5-5l5-5z" />
+                </svg>
+              </button>
+
+              <button
+                id="featured-next"
+                class="w-8 h-8 rounded-full border flex items-center justify-center hover:bg-gray-100"
+                aria-label="Next"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="32"
+                  height="32"
+                  viewBox="0 0 24 24"
+                >
+                  <path fill="currentColor" d="M10 17V7l5 5z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-20 mx-28">
+        <div
+          class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-start"
+        >
+          <!--left content-->
+          <div class="">
+            <h2 class="text-3xl font-semibold leading-tight mt-3">
+              Why Electric <br />
+              Vehicles?
+            </h2>
+
+            <p class="text-gray-500 mt-4 max-w-md">
+              We are commited to providing our customers with exceptional
+              service, competitive pricing, and a wide range of.
+            </p>
+
+            <button
+              class="mt-6 inline-flex items-center gap-2 bg-blue-600 text-white px-5 py-3 rounded-lg text-sm font-medium hover:bg-blue-700 transition"
+              aria-label="Quote icon"
+            >
+              Get Started
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+              >
+                <!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE -->
+                <path
+                  fill="currentColor"
+                  d="m16 8.4l-8.9 8.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7L14.6 7H7q-.425 0-.712-.288T6 6t.288-.712T7 5h10q.425 0 .713.288T18 6v10q0 .425-.288.713T17 17t-.712-.288T16 16z"
+                />
+              </svg>
+            </button>
+          </div>
+
+          <!--right feature-->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-10">
+            <!--feature-->
+            <div class="flex">
+              <div class="flex flex-col items-start gap-2">
+                <!-- Icon -->
+                <div class="w-14 h-14 flex items-center justify-start">
+                  <img
+                    src="./assets/svgs/f1.svg fill.svg"
+                    alt="fire image svg"
+                    class="w-6 h-6 object-contain"
+                  />
+                </div>
+                <h3 class="font-medium">Special Financing Offers</h3>
+                <p class="text-sm text-gray-500">
+                  Our stress-free finance department that can find financial
+                  solutions to save you money.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex">
+              <div class="flex flex-col items-start gap-2">
+                <!-- Icon -->
+                <div class="w-14 h-14 flex items-center justify-start">
+                  <img
+                    src="./assets/svgs/f2.svg fill.svg"
+                    alt="fire image"
+                    class="w-6 h-6 object-contain"
+                  />
+                </div>
+                <h4 class="font-medium">Trusted Car Dealership</h4>
+                <p class="text-sm text-gray-500">
+                  Our stress-free finance department that can find financial
+                  solutions to save you money.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex">
+              <div class="flex flex-col items-start gap-2">
+                <!-- Icon -->
+                <div class="w-14 h-14 flex items-center justify-start">
+                  <img
+                    src="./assets/svgs/f3.svg fill.svg"
+                    alt="fire svg"
+                    class="w-6 h-6 object-contain"
+                  />
+                </div>
+                <h4 class="font-medium">Transparent Pricing</h4>
+                <p class="text-sm text-gray-500">
+                  Our stress-free finance department that can find financial
+                  solutions to save you money.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex">
+              <div class="flex flex-col items-start gap-2">
+                <!-- Icon -->
+                <div class="w-14 h-14 flex items-center justify-start">
+                  <img
+                    src="./assets/svgs/f4.svg fill.svg"
+                    alt="fire svg photo"
+                    class="w-6 h-6 object-contain"
+                  />
+                </div>
+                <h4 class="font-medium">Expert Car Service</h4>
+                <p class="text-sm text-gray-500">
+                  Our stress-free finance department that can find financial
+                  solutions to save you money.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-4 px-16" role="region" aria-labelledby="stats-heading">
+        <div class="max-w-7xl mx-auto bg-blue-50 rounded-2xl px-8 py-12">
+          <!-- Screen-reader heading -->
+          <h2 id="stats-heading" class="sr-only">
+            Website statistics overview
+          </h2>
+
+          <!-- Responsive layout: 1 column (mobile), 2 (tablet), 4 (desktop) -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <article>
+              <span class="sr-only">Statistic</span>
+              <h3 class="text-3xl font-semibold text-blue-600">836M</h3>
+              <p class="mt-2 text-xs uppercase tracking-wide text-blue-700">
+                Cars for Sale
+              </p>
+            </article>
+
+            <article>
+              <span class="sr-only">Statistic</span>
+              <h3 class="text-3xl font-semibold text-blue-600">738M</h3>
+              <p class="mt-2 text-xs uppercase tracking-wide text-blue-700">
+                Dealer Reviews
+              </p>
+            </article>
+
+            <article>
+              <span class="sr-only">Statistic</span>
+              <h3 class="text-3xl font-semibold text-blue-600">100M</h3>
+              <p class="mt-2 text-xs uppercase tracking-wide text-blue-700">
+                Visitors Per Day
+              </p>
+            </article>
+
+            <article>
+              <span class="sr-only">Statistic</span>
+              <h3 class="text-3xl font-semibold text-blue-600">238M</h3>
+              <p class="mt-2 text-xs uppercase tracking-wide text-blue-700">
+                Verified Dealers
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-12">
+        <div class="max-w-6xl mx-auto px-6 sm:px-8 md:px-12 py-8 rounded-2xl">
+          <div class="max-w-7xl mx-auto">
+
+            <!-- Header -->
+            <div class="mb-6 space-y-3">
+              <!-- Title + View All (same line on mobile & desktop) -->
+              <div class="flex items-center justify-between">
+                <h2 class="text-2xl font-semibold">Recently Added</h2>
+
+                <a
+                  href="#"
+                  aria-label="View all recently added cars"
+                  class="text-sm text-gray-600 flex items-center gap-1 hover:text-blue-600"
+                >
+                  View All
+                  <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+                    <path
+                      fill="currentColor"
+                      d="m16 8.4l-8.9 8.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7L14.6 7H7q-.425 0-.712-.288T6 6t.288-.712T7 5h10q.425 0 .713.288T18 6v10q0 .425-.288.713T17 17t-.712-.288T16 16z"
+                    />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Cards (Injected by JS) -->
+            <div
+              id="recent-cards"
+              class="
+                grid grid-cols-1
+                sm:grid-cols-2
+                md:grid-cols-3
+                lg:grid-cols-4
+                gap-6
+                min-h-[200px]
+                justify-items-center
+                md:justify-items-stretch"
+            ></div>
+
+            <!-- Slider Buttons -->
+            <div class="flex gap-3 mt-8">
+              <button
+                id="recent-prev"
+                class="w-8 h-8 rounded-full border flex items-center justify-center hover:bg-gray-100"
+                aria-label="Previous"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="m14 17l-5-5l5-5z" />
+                </svg>
+              </button>
+
+              <button
+                id="recent-next"
+                class="w-8 h-8 rounded-full border flex items-center justify-center hover:bg-gray-100"
+                aria-label="Next"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M10 17V7l5 5z" />
+                </svg>
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+
+      <section class="py-10 mx-16" aria-labelledby="testimonials-heading">
+        <div
+          class="max-w-7xl mx-auto px-8 py-10 rounded-2xl bg-gradient-to-br from-slate-900 to-slate-800 text-white"
+        >
+          <!-- Header -->
+          <div class="flex justify-between items-start mb-12">
+            <h2 id="testimonials-heading" class="text-2xl font-semibold">
+              What our customers say
+            </h2>
+
+            <p class="text-sm text-slate-400 max-w-sm text-right">
+              Rated 4.7 / 5 based on 28,370 reviews <br />
+              Showing our 4 & 5 star reviews
+            </p>
+          </div>
+
+          <!-- Cards container (EMPTY, JS FILLS IT) -->
+          <div
+            id="testimonials-container"
+            class="
+              flex gap-6
+              overflow-x-auto
+              snap-x snap-mandatory
+              scroll-smooth
+              min-h-[200px]
+            "
+          ></div>
+
+
+          <!-- Slider Buttons -->
+          <div class="flex gap-3 mt-8">
+            <button
+              id="testimonials-prev"
+              aria-label="Previous testimonials"
+              class="w-8 h-8 rounded-full border flex items-center justify-center hover:bg-gray-100"
+              aria-label="Quote icon"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+              >
+                <!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE -->
+                <path fill="currentColor" d="m14 17l-5-5l5-5z" />
+              </svg>
+            </button>
+
+            <button
+              id="testimonials-next"
+              aria-label="Next testimonials"
+              class="w-8 h-8 rounded-full border flex items-center justify-center hover:bg-gray-100"
+              aria-label="Quote icon"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="32"
+                height="32"
+                viewBox="0 0 24 24"
+              >
+                <!-- Icon from Material Symbols by Google - https://github.com/google/material-design-icons/blob/master/LICENSE -->
+                <path fill="currentColor" d="M10 17V7l5 5z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-8 sm:py-10 md:py-14" id="blogs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-16">
+
+          <!-- Header -->
+          <div class="flex items-center justify-between mb-6 sm:mb-8">
+            <h2 class="text-xl sm:text-2xl font-semibold">
+              Latest Blog Posts
+            </h2>
+
+            <a
+              href="#"
+              aria-label="View all blog posts"
+              class="text-sm text-gray-600 flex items-center gap-1 hover:text-blue-600"
+            >
+              View All
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24">
+                <path
+                  fill="currentColor"
+                  d="m16 8.4l-8.9 8.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7L14.6 7H7q-.425 0-.712-.288T6 6t.288-.712T7 5h10q.425 0 .713.288T18 6v10q0 .425-.288.713T17 17t-.712-.288T16 16z"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Blog Cards -->
+          <div
+            class="
+              flex gap-5 overflow-x-auto snap-x snap-mandatory
+              md:grid md:grid-cols-3 md:gap-8 md:overflow-visible
+              hidden__scrollbar
+            "
+          >
+
+            <!-- Card -->
+            <article
+              class="snap-center shrink-0 w-[85%] sm:w-[70%] md:w-auto
+                    bg-white rounded-2xl overflow-hidden
+                    shadow-sm hover:shadow-md transition"
+            >
+              <div class="relative overflow-hidden">
+                <img
+                  src="./assets/cars/car9.jpg"
+                  alt="BMW blog"
+                  class="w-full aspect-[16/10] object-cover transition-transform duration-300 hover:scale-105"
+                />
+
+                <span
+                  class="absolute top-3 left-3 bg-white text-xs font-semibold px-3 py-1 rounded-full shadow"
+                >
+                  Sound
+                </span>
+              </div>
+
+              <div class="p-4 space-y-2">
+                <p class="text-xs text-gray-500">
+                  Admin · November 22, 2023
+                </p>
+
+                <a
+                  href="#"
+                  class="block font-semibold text-sm sm:text-base leading-snug hover:text-blue-600 transition"
+                >
+                  2024 BMW ALPINA XB7 with exclusive details, extraordinary
+                </a>
+              </div>
+            </article>
+
+            <!-- Card -->
+            <article
+              class="snap-center shrink-0 w-[85%] sm:w-[70%] md:w-auto
+                    bg-white rounded-2xl overflow-hidden
+                    shadow-sm hover:shadow-md transition"
+            >
+              <div class="relative overflow-hidden">
+                <img
+                  src="./assets/cars/car10.jpg"
+                  alt="Audi blog"
+                  class="w-full aspect-[16/10] object-cover transition-transform duration-300 hover:scale-105"
+                />
+
+                <span
+                  class="absolute top-3 left-3 bg-white text-xs font-semibold px-3 py-1 rounded-full shadow"
+                >
+                  Accessories
+                </span>
+              </div>
+
+              <div class="p-4 space-y-2">
+                <p class="text-xs text-gray-500">
+                  Admin · November 22, 2023
+                </p>
+
+                <a
+                  href="#"
+                  class="block font-semibold text-sm sm:text-base leading-snug hover:text-blue-600 transition"
+                >
+                  BMW X6 M50i is designed to exceed your sportiest
+                </a>
+              </div>
+            </article>
+
+            <!-- Card -->
+            <article
+              class="snap-center shrink-0 w-[85%] sm:w-[70%] md:w-auto
+                    bg-white rounded-2xl overflow-hidden
+                    shadow-sm hover:shadow-md transition"
+            >
+              <div class="relative overflow-hidden">
+                <img
+                  src="./assets/cars/car11.jpg"
+                  alt="Mercedes blog"
+                  class="w-full aspect-[16/10] object-cover transition-transform duration-300 hover:scale-105"
+                />
+
+                <span
+                  class="absolute top-3 left-3 bg-white text-xs font-semibold px-3 py-1 rounded-full shadow"
+                >
+                  Exterior
+                </span>
+              </div>
+
+              <div class="p-4 space-y-2">
+                <p class="text-xs text-gray-500">
+                  Admin · November 22, 2023
+                </p>
+
+                <a
+                  href="#"
+                  class="block font-semibold text-sm sm:text-base leading-snug hover:text-blue-600 transition"
+                >
+                  BMW X5 Gold 2024 Sport Review: Light on Sport
+                </a>
+              </div>
+            </article>
+
+          </div>
+        </div>
+      </section>
+
+
+
+      <section class="py-8 px-4 md:px-10 lg:px-28">
+  <div
+    class="max-w-7xl mx-auto rounded-2xl overflow-hidden bg-blue-600 text-white"
+  >
+    <div class="grid grid-cols-1 md:grid-cols-[35%_65%] items-center">
+      
+      <!-- LEFT SIDE -->
+      <div class="bg-blue-700 flex items-center justify-center p-6 sm:p-10">
+        <div
+          class="w-40 h-40 sm:w-56 sm:h-56 md:w-[300px] md:h-[295px] 
+                 flex items-center justify-center"
+        >
+          <img
+            src="./assets/images/mailbox.png"
+            alt="Subscribe illustration"
+            class="w-full h-full object-contain"
+            width="300"
+            height="295"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <!-- RIGHT SIDE -->
+      <div class="px-6 py-8 sm:px-10 sm:py-12 md:px-12 md:py-14 flex justify-center">
+        <div class="max-w-xl text-center md:text-left">
+          <h2 class="text-2xl sm:text-3xl font-semibold leading-tight">
+            Subscribe To Our Mailing <br class="hidden sm:block" />
+            List And Stay Up To Date
+          </h2>
+
+          <p class="text-blue-100 mt-4 text-sm sm:text-base">
+            We'll keep you updated with the best new jobs.
+          </p>
+
+          <!-- INPUT -->
+          <form
+            id="subscribeForm"
+            action="#"
+            class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center
+                  bg-blue-700 rounded-xl p-2 gap-2 sm:gap-0"
+          >
+            <label for="email" class="sr-only">Email address</label>
+
+            <input
+              id="email"
+              type="email"
+              placeholder="Your email address"
+              class="flex-1 bg-transparent placeholder-white/70 text-white
+                    text-sm px-4 py-3 outline-none"
+              required
+            />
+
+            <button
+              type="submit"
+              class="bg-white text-blue-600 font-medium px-6 py-3
+                    rounded-lg text-sm hover:bg-blue-100 transition"
+            >
+              Sign Up
+            </button>
+          </form>
+
+          <p id="emailMessage" class="hidden mt-2 text-xs font-medium"></p>
+
+
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+    </main>
+
+    <footer class="bg-white border-t mx-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 py-16">
+        <!-- top footer  -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10">
+          <!-- Company -->
+          <div>
+            <h3 class="font-semibold mb-4">Company</h3>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li>
+                <a
+                  href="#"
+                  class="inline-block px-2 py-1 rounded hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >About Us</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="inline-block px-2 py-1 rounded hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >Blog</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="inline-block px-2 py-1 rounded hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >Services</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="inline-block px-2 py-1 rounded hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >FAQs</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="inline-block px-2 py-1 rounded hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >Terms</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#"
+                  class="inline-block px-2 py-1 rounded hover:text-blue-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >Contact Us</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h4 class="font-semibold mb-4">Quick Links</h4>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li><a href="#" class="hover:text-blue-600">Get in Touch</a></li>
+              <li><a href="#" class="hover:text-blue-600">Help Center</a></li>
+              <li><a href="#" class="hover:text-blue-600">Live Chat</a></li>
+              <li><a href="#" class="hover:text-blue-600">How it Works</a></li>
+            </ul>
+          </div>
+
+          <!-- Our Brands -->
+          <div>
+            <h4 class="font-semibold mb-4">Our Brands</h4>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li>Toyota</li>
+              <li>Porsche</li>
+              <li>Audi</li>
+              <li>BMW</li>
+              <li>Ford</li>
+              <li>Nissan</li>
+              <li>Peugeot</li>
+              <li>Volkswagen</li>
+            </ul>
+          </div>
+
+          <!-- Vehicles Type -->
+          <div>
+            <h4 class="font-semibold mb-4">Vehicles Type</h4>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li>Sedan</li>
+              <li>Hatchback</li>
+              <li>SUV</li>
+              <li>Hybrid</li>
+              <li>Electric</li>
+              <li>Coupe</li>
+              <li>Truck</li>
+              <li>Convertible</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-semibold mb-4">Sale Hours</h4>
+            <ul class="space-y-2 text-sm text-gray-600">
+              <li>Monday - Friday: 09:00AM - 09:00PM</li>
+              <li>Saturday: 09:00AM - 07:00PM</li>
+              <li>Sunday: Closed</li>
+            </ul>
+
+            <h4 class="font-semibold mt-6 mb-3">Connect With Us</h4>
+            <div class="flex gap-2 text-gray-600">
+              <a 
+                href="#" 
+                class="flex items-center justify-center w-12 h-12 rounded-lg hover:text-blue-600 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors duration-200"
+                aria-label="Follow us on Facebook"
+              >
+                <span class="text-lg font-semibold">f</span>
+              </a>
+              <a 
+                href="#" 
+                class="flex items-center justify-center w-12 h-12 rounded-lg hover:text-blue-600 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors duration-200"
+                aria-label="Follow us on Twitter"
+              >
+                <span class="text-lg font-semibold">𝕏</span>
+              </a>
+              <a 
+                href="#" 
+                class="flex items-center justify-center w-12 h-12 rounded-lg hover:text-blue-600 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors duration-200"
+                aria-label="Follow us on Instagram"
+              >
+                <span class="text-lg">📷</span>
+              </a>
+              <a 
+                href="#" 
+                class="flex items-center justify-center w-12 h-12 rounded-lg hover:text-blue-600 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 transition-colors duration-200"
+                aria-label="Connect with us on LinkedIn"
+              >
+                <span class="text-lg font-semibold">in</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider -->
+        <div
+          class="border-t mt-12 pt-6 flex flex-col md:flex-row justify-between text-sm text-gray-500 mb-12"
+        >
+          <p>© 2023 Boxcars.com. All rights reserved.</p>
+          <div class="flex gap-4 mt-3 md:mt-0">
+            <a href="#" class="hover:text-blue-600">Terms & Conditions</a>
+            <span>•</span>
+            <a href="#" class="hover:text-blue-600">Privacy Notice</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Floating Chatbot Button -->
+    <button
+      id="chatbot-btn"
+      aria-label="Open chat"
+      class="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-blue-600 text-white shadow-lg text-xl z-50 flex items-center justify-center"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="32"
+        height="32"
+        viewBox="0 0 24 24"
+      >
+        <!-- Icon from Tabler Icons by Paweł Kuna - https://github.com/tabler/tabler-icons/blob/master/LICENSE -->
+        <g
+          fill="none"
+          stroke="currentColor"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        >
+          <path
+            d="M18 4a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5l-5 3v-3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zM9.5 9h.01m4.99 0h.01"
+          />
+          <path d="M9.5 13a3.5 3.5 0 0 0 5 0" />
+        </g>
+      </svg>
+    </button>
+
+    <!-- Chatbot Window -->
+    <div
+      id="chatbot"
+      style="contain: layout paint"
+      class="hidden fixed bottom-24 right-6 w-[420px] bg-white rounded-xl shadow-2xl z-50 flex flex-col"
+    >
+      <!-- Header -->
+      <div
+        class="flex justify-between items-center px-4 py-3 bg-blue-600 text-white rounded-t-xl"
+      >
+        <span class="font-semibold">Travilia Chat</span>
+        <button id="chatbot-close">✕</button>
+      </div>
+
+      <!-- Messages -->
+      <div
+        id="chatbot-messages"
+        class="flex-1 p-4 space-y-3 overflow-y-auto text-sm bg-gray-50 max-h-[420px] scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent"
+      ></div>
+
+      <!-- Input -->
+      <div class="flex gap-2 p-2 border-t">
+        <input
+          id="chatInput"
+          type="text"
+          placeholder="Ask about cars..."
+          class="flex-1 px-3 py-2 border rounded-lg text-sm outline-none"
+        />
+        <button
+          id="chatSend"
+          class="bg-blue-600 text-white px-4 rounded-lg text-sm"
+        >
+          Send
+        </button>
+      </div>
+    </div>
+
+    <!-- <script src="./js/priceSlider.js"></script>
+    <script src="./js/dropdown.js"></script>
+    <script type="module" src="./js/main.js"></script>
+    <script type="module" src="./js/subscriber.js"></script>
+    <script src="./js/chatbot.js"></script> -->
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker
+            .register("/service-worker.js")
+            .then((registration) => {
+              console.log("Service Worker registered:", registration.scope);
+            })
+            .catch((error) => {
+              console.error("Service Worker registration failed:", error);
+            });
+        });
+      }
+      
+    </script>
+    <script type="module" src="./dist/js/scripts/main.js"></script>
+    <script>
+      function toggleSubMenu(id) {
+        const el = document.getElementById(id);
+        if (!el) {
+          console.log("Submenu not found:", id);
+          return;
+        }
+
+        el.classList.toggle("hidden");
+      }
+    </script>
+    
+  </body>
+</html>

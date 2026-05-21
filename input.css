@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Default (mobile / small screens) */
+.padding-responsive {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+/* md ≥ 768px */
+@media (min-width: 768px) {
+  .padding-responsive {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+/* lg ≥ 1024px */
+@media (min-width: 1024px) {
+  .padding-responsive {
+    padding-left: 56px;
+    padding-right: 56px;
+  }
+}
+
+/* xl ≥ 1280px */
+@media (min-width: 1280px) {
+  .padding-responsive {
+    padding-left: clamp(150px,7.4vw,200px);
+    padding-right: clamp(150px,7.4vw,200px);
+  }
+}
+
+@media (max-width: 640px) {
+  #recent-cards > * {
+    max-width: 320px;
+    width: 100%;
+  }
+}
+
+.hidden__scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hidden__scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
